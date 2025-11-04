@@ -1,0 +1,346 @@
+{
+	"info": {
+		"_postman_id": "ai-job-scraper-api",
+		"name": "AI Job Scraper API",
+		"description": "FastAPI application for scraping job listings from career portals using Selenium and BeautifulSoup",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "ai-job-scraper"
+	},
+	"item": [
+		{
+			"name": "Health Checks",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/healthz",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"healthz"
+							]
+						},
+						"description": "Basic health check endpoint to verify the API is running"
+					},
+					"response": []
+				},
+				{
+					"name": "Database Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/db/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"db",
+								"health"
+							]
+						},
+						"description": "Check database connection health"
+					},
+					"response": []
+				}
+			],
+			"description": "Health check endpoints for monitoring API and database status"
+		},
+		{
+			"name": "Job Sites",
+			"item": [
+				{
+					"name": "List Job Sites",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/jobSites",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"jobSites"
+							]
+						},
+						"description": "Get all configured job sites with their selectors"
+					},
+					"response": []
+				},
+				{
+					"name": "Add/Update Job Site - Wipro",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sites\": [\n    {\n      \"company\": \"Wipro\",\n      \"url\": \"https://careers.wipro.com/search/\",\n      \"platform_type\": \"workday\",\n      \"search_selectors\": {\n        \"keyword_input\": [\n          \"input[data-testid='searchByKeywords']\",\n          \"input[name='q']\",\n          \"input[placeholder*='Skills']\"\n        ],\n        \"location_input\": [\n          \".location-input\",\n          \"input[data-testid='searchByLocation']\",\n          \"input[name='locationsearch']\"\n        ],\n        \"search_button\": [\n          \"button[type='submit']\",\n          \".search-button\",\n          \"button[data-testid*='search']\"\n        ]\n      },\n      \"job_selectors\": {\n        \"job_links\": [\n          \"a[href*='/job/']\",\n          \"a[href*='/go/']\",\n          \".job-title a\"\n        ],\n        \"title\": [\n          \"h1\",\n          \".job-title\",\n          \"h2\",\n          \".position-title\"\n        ],\n        \"description\": [\n          \".job-description\",\n          \".description\",\n          \".job-details\",\n          \"main\",\n          \".job-content\"\n        ],\n        \"location\": [\n          \".City\",\n          \".Location\",\n          \".job-location\",\n          \"[data-testid*='location']\"\n        ],\n        \"skills\": [\n          \".skills\",\n          \"[data-testid*='skills']\",\n          \"Mandatory Skills\"\n        ],\n        \"experience\": [\n          \"Experience\",\n          \"Exp\"\n        ],\n        \"posted_date\": [\n          \".posted-date\",\n          \"Posting Start Date\",\n          \"[data-testid*='date']\"\n        ],\n        \"job_type\": [\n          \".job-type\",\n          \"Employment Type\",\n          \"[data-testid*='type']\"\n        ]\n      }\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "Add or update Wipro job site configuration with search and job selectors"
+					},
+					"response": []
+				},
+				{
+					"name": "Add/Update Job Site - Cognizant",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sites\": [\n    {\n      \"company\": \"Cognizant\",\n      \"url\": \"https://careers.cognizant.com/global-en/jobs\",\n      \"platform_type\": \"generic\",\n      \"search_selectors\": {\n        \"keyword_input\": [\n          \"input[name='q']\",\n          \"input[type='search']\",\n          \"input[placeholder*='Search']\"\n        ],\n        \"location_input\": [\n          \"input[name='location']\",\n          \"input[placeholder*='Location']\"\n        ],\n        \"search_button\": [\n          \"button[type='submit']\",\n          \"button.search\",\n          \".search-button\"\n        ]\n      },\n      \"job_selectors\": {\n        \"job_links\": [\n          \"a[href*='/jobs/']\",\n          \".job-title a\",\n          \"a.job-link\"\n        ],\n        \"title\": [\n          \"h1\",\n          \".job-title\",\n          \"title\"\n        ],\n        \"description\": [\n          \".job-description\",\n          \"main\",\n          \"article\",\n          \".job-content\"\n        ],\n        \"location\": [\n          \".job-location\",\n          \".location\",\n          \"[data-testid*='location']\"\n        ],\n        \"skills\": [\n          \".skills\",\n          \"Required Skills\",\n          \"[data-testid*='skills']\"\n        ],\n        \"experience\": [\n          \"Experience\",\n          \"Years of Experience\"\n        ],\n        \"posted_date\": [\n          \".posted-date\",\n          \"Posted Date\",\n          \"[data-testid*='date']\"\n        ],\n        \"job_type\": [\n          \".job-type\",\n          \"Employment Type\",\n          \"[data-testid*='type']\"\n        ]\n      }\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "Add or update Cognizant job site configuration"
+					},
+					"response": []
+				},
+				{
+					"name": "Add/Update Job Site - Capgemini",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sites\": [\n    {\n      \"company\": \"Capgemini\",\n      \"url\": \"https://www.capgemini.com/jobs\",\n      \"platform_type\": \"generic\",\n      \"search_selectors\": {\n        \"keyword_input\": [\n          \"input[name='q']\",\n          \"input[type='search']\",\n          \"input[placeholder*='Keywords']\"\n        ],\n        \"location_input\": [\n          \"input[name='location']\",\n          \"input[placeholder*='Location']\"\n        ],\n        \"search_button\": [\n          \"button[type='submit']\",\n          \"button.search\",\n          \".search-submit\"\n        ]\n      },\n      \"job_selectors\": {\n        \"job_links\": [\n          \"a[href*='/jobs/']\",\n          \".job-title a\"\n        ],\n        \"title\": [\n          \"h1\",\n          \".job-title\",\n          \"title\"\n        ],\n        \"description\": [\n          \"main\",\n          \"article\",\n          \".job-description\",\n          \"YOUR TASKS\",\n          \"YOUR PROFILE\"\n        ],\n        \"location\": [\n          \"Location\",\n          \".job-location\",\n          \"[data-testid*='location']\"\n        ],\n        \"skills\": [\n          \"Common Skills\",\n          \"Your Profile\",\n          \".skills\"\n        ],\n        \"experience\": [\n          \"Experience level\",\n          \"Experience\"\n        ],\n        \"posted_date\": [\n          \"Posted on\",\n          \"Date published\",\n          \".posted-date\"\n        ],\n        \"job_type\": [\n          \"Contract type\",\n          \"Employment Type\",\n          \".job-type\"\n        ]\n      }\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "Add or update Capgemini job site configuration"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing job site configurations"
+		},
+		{
+			"name": "Jobs",
+			"item": [
+				{
+					"name": "List Jobs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/jobs?limit=50&offset=0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"jobs"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "50",
+									"description": "Number of jobs to return"
+								},
+								{
+									"key": "offset",
+									"value": "0",
+									"description": "Number of jobs to skip"
+								}
+							]
+						},
+						"description": "Get paginated list of all jobs"
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch Jobs - Basic",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/fetchJobs?skills=Java,Python&location=Bangalore",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"fetchJobs"
+							],
+							"query": [
+								{
+									"key": "skills",
+									"value": "Java,Python",
+									"description": "Comma-separated skills to search for",
+									"required": true
+								},
+								{
+									"key": "location",
+									"value": "Bangalore",
+									"description": "Preferred location (optional)"
+								}
+							]
+						},
+						"description": "Scrape jobs from all configured job sites with basic filters"
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch Jobs - With Experience",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/fetchJobs?skills=Python,FastAPI,PostgreSQL&location=Hyderabad&experience_range=3-5 years",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"fetchJobs"
+							],
+							"query": [
+								{
+									"key": "skills",
+									"value": "Python,FastAPI,PostgreSQL",
+									"description": "Comma-separated skills",
+									"required": true
+								},
+								{
+									"key": "location",
+									"value": "Hyderabad",
+									"description": "Preferred location"
+								},
+								{
+									"key": "experience_range",
+									"value": "3-5 years",
+									"description": "Experience range filter"
+								}
+							]
+						},
+						"description": "Scrape jobs with experience range filter"
+					},
+					"response": []
+				},
+				{
+					"name": "Insert Jobs",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jobs\": [\n    {\n      \"company\": \"Wipro\",\n      \"title\": \"Senior Python Developer\",\n      \"location\": \"Bangalore, India\",\n      \"description\": \"We are looking for a Senior Python Developer with experience in FastAPI and PostgreSQL.\",\n      \"skills\": \"Python, FastAPI, PostgreSQL, REST APIs\",\n      \"experience\": \"5-8 years\",\n      \"job_url\": \"https://careers.wipro.com/job/Senior-Python-Developer/12345\"\n    },\n    {\n      \"company\": \"Cognizant\",\n      \"title\": \"Full Stack Developer\",\n      \"location\": \"Chennai, India\",\n      \"description\": \"Full stack developer position with React and Node.js experience required.\",\n      \"skills\": \"React, Node.js, JavaScript, MongoDB\",\n      \"experience\": \"3-5 years\",\n      \"job_url\": \"https://careers.cognizant.com/jobs/67890\"\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "Manually insert job records into the database"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Job",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/jobs/123?reset_sequence=false",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"jobs",
+								"123"
+							],
+							"query": [
+								{
+									"key": "reset_sequence",
+									"value": "false",
+									"description": "Reset sequence to max ID after deletion (default: false)"
+								}
+							]
+						},
+						"description": "Delete a job by ID. Set reset_sequence=true to reset the auto-increment sequence."
+					},
+					"response": []
+				},
+				{
+					"name": "Resequence Job IDs",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/jobs/resequence",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"jobs",
+								"resequence"
+							]
+						},
+						"description": "Resequence all job IDs to be consecutive starting from 1. WARNING: This will change all job IDs!"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing job listings"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}
+
